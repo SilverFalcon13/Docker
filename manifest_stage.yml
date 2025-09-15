@@ -1,0 +1,24 @@
+---
+applications:
+  - name: eregs
+    instances: 1
+    memory: 512M
+    disk_quota: 1G
+    routes:
+      - route: fec-stage-eregs.apps.internal
+    stack: cflinuxfs4
+    buildpacks:
+      - python_buildpack
+    services:
+      - fec-eregs-creds # Must provide HTTP_AUTH_USER, HTTP_AUTH_PASSWORD
+      - fec-eregs-db-rdn
+      - fec-creds-stage
+    env:
+      DJANGO_SETTINGS_MODULE: fec_eregs.settings.prod
+      FEC_API_VERSION: v1
+      SCRIPT_NAME: /regulations
+      WEB_CONCURRENCY: 4
+      FEC_API_URL: "https://api-stage.open.fec.gov"
+      FEC_CMS_URL: "https://stage.fec.gov"
+      FEC_WEB_URL: "/data"
+      APP_NAME: fec-stage-eregs

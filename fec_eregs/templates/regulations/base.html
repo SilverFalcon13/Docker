@@ -1,0 +1,19 @@
+{% extends "regulations/base.html" %}
+{% load static %}
+
+{% block preload %}
+<link rel="stylesheet" href="{% static "fec_eregs/css/main.css" %}">
+<script type="text/javascript">
+window.API_VERSION = "{{ FEC_API_VERSION }}";
+window.API_KEY = "{{ FEC_API_KEY }}";
+window.API_LOCATION = "{{ FEC_API_URL }}";
+window.CMS_URL = "{{ FEC_CMS_URL }}";
+window.WEB_URL = "{{ FEC_WEB_URL }}";
+</script>
+<script type="text/javascript">
+  (function() {
+    window.regs = {drawer: {forceOpen: true}};
+  })();
+</script>
+<script type="text/javascript" src="{% static "fec_eregs/js/fec.bundle.js" %}"></script>
+{% endblock %}

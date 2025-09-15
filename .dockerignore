@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+npm-debug.log
+.vscode/
+local_settings.py
